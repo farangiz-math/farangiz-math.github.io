@@ -688,7 +688,7 @@ function badgeGrid(p){return `<div class="bdgs">${badges(p).map(([i,n,h,on])=>`<
 /* =================== USTOZ PANELI =================== */
 const TMENU=[
  ['att','✅','Davomat','Keldi / kelmadi, o‘tilgan mavzu','#12a37a',2],
- ['live','🎮','Jonli o‘yin','Sinfda birga yechish','#d63a8a',2],
+ ['sched','📅','Jadval va oylik','Dars kunlari, oylik hisob','#1b2470',2],
  ['stu','👥','O‘quvchilar','Ro‘yxat, ball, faollik','#3340b8',2],
  ['tasks','📋','Topshiriqlar','2x ball bilan vazifa berish','#e08a00',2],
  ['groups','🏆','Guruhlar va reyting','Guruhlar, darajalar, sovg‘a ball','#6d4aff',2],
@@ -697,7 +697,7 @@ const TMENU=[
  ['msg','✉️','Xabarlar','O‘quvchilar bilan yozishma','#ff4d8d',2],
  ['attn','⚠️','E’tibor kerak','Faol emas, zaif, dars qoldirgan','#c62f3b',2],
  ['lock','🔓','Qulflar','Mavzularni ochish / yopish','#0f8f86',2],
- ['sched','📅','Jadval va oylik','','#1b2470',3],['wheel','🎡','Qur’a tashlash','','#e08a00',3],['media','🎬','Media','','#6d4aff',3],['video','▶️','Video darslar','','#c62f3b',3],
+ ['live','🎮','Jonli o‘yin','','#d63a8a',3],['wheel','🎡','Qur’a tashlash','','#e08a00',3],['media','🎬','Media','','#6d4aff',3],['video','▶️','Video darslar','','#c62f3b',3],
  ['ann','📣','E’lonlar','','#ff6a4d',3],['imp','📥','Ro‘yxatdan qo‘shish','','#3340b8',3],['new','➕','Yangi o‘quvchi','','#12a37a',3],['prep','🧠','Shaxsiy tayyorgarlik','','#6d4aff',0],['tg','✈️','Telegram','','#2e8bff',3],['set','⚙️','Sozlamalar','','#6c7393',3]];
 function msgsUnreadT(){return Object.entries(DB.msgs||{}).filter(([k,m])=>DB.students[k]&&(m.L||[]).some(x=>x.f==='s'&&x.at>(m.rt||0))).length}
 function attnList(){const out=[];const lim=dk(Date.now()-14*864e5);
