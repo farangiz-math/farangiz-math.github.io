@@ -1,0 +1,17 @@
+{
+  "name": "Farangiz-Math",
+  "short_name": "Farangiz-Math",
+  "description": "Algebra, geometriya va Milliy sertifikatga tayyorlov platformasi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fb",
+  "theme_color": "#16205c",
+  "lang": "uz",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

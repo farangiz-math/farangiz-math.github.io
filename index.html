@@ -6,6 +6,10 @@
 <title>Farangiz-Math</title>
 <meta name="claude:search" content="O'quv markazi uchun matematika platformasining demo namunasi. O'quvchi Algebra, Geometriya va Milliy sertifikat bo'limlarida darajalar bo'yicha mavzularni o'qiydi, bosqichma-bosqich yechimlarni ko'radi, mashq va test ishlab ball yig'adi. Ustoz panelida o'quvchilar, guruhlar va topshiriqlar boshqariladi. Katak daftar foni, to'q ko'k va oltin ranglar.">
 <meta name="theme-color" content="#16205c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farangiz-Math">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -15,6 +19,7 @@
 html,body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.55 Pretendard,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body{background-image:linear-gradient(#e6e9f4 1px,transparent 1px),linear-gradient(90deg,#e6e9f4 1px,transparent 1px);background-size:26px 26px}
 button,input,select{font:inherit;color:inherit}
+.insg{background:var(--paper);border-radius:14px;padding:12px 14px;margin-top:10px}.insg ol{margin:6px 0 0;padding-left:20px;line-height:1.7}.insb{display:flex;align-items:center;gap:12px;width:100%;border:2px dashed var(--gold);background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:14px;cursor:pointer;text-align:left;font-weight:800}.insb .ic{font-size:26px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -262,6 +267,20 @@ function weekId(t=Date.now()){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let tt;function toast(m,ms=2600){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.append(e)}e.innerHTML=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,ms)}
 function modal(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="card">${h}</div>`;document.body.append(o);const close=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)close()});return{el:o,close}}
+/* ---------- telefonga o'rnatish (PWA) ---------- */
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;toast('Ilova o‘rnatildi ✓')});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator&&!DEMO&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const insCard=()=>isStandalone()?'':`<button class="insb" data-ins><span class="ic">📲</span><span class="grow">Telefonga o‘rnatish<span class="s mute" style="display:block;font-weight:600">Bosh ekranda ilova bo‘lib turadi</span></span><span>›</span></button>`;
+function installGuide(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const iosB=`<div class="insg"><b>iPhone / iPad (Safari)</b><ol><li>Saytni <b>Safari</b>’da oching</li><li>Pastdagi <b>«Ulashish»</b> tugmasini bosing (kvadrat va yuqoriga strelka)</li><li><b>«Bosh ekranga qo‘shish»</b> (На экран «Домой») ni tanlang</li><li>Yuqorida <b>«Qo‘shish»</b> ni bosing</li></ol></div>`,
+  andB=`<div class="insg"><b>Android (Chrome)</b><ol><li>Saytni <b>Chrome</b>’da oching</li><li>Yuqoridagi <b>⋮</b> menyuni bosing</li><li><b>«Ilovani o‘rnatish»</b> yoki «Bosh ekranga qo‘shish» ni tanlang</li></ol></div>`;
+ const m=modal(`<p class="h2">📲 Telefonga ilova qilib o‘rnatish</p><p class="s mute" style="margin:0 0 6px">Farangiz-Math bosh ekranda o‘z belgisi bilan turadi va ilovadek to‘liq ekranda ochiladi. Do‘kon kerak emas.</p>
+  ${installEvt?`<button class="btn gold xl full" id="insgo" style="margin-top:8px">O‘rnatish</button>`:''}${ios?iosB+andB:andB+iosB}
+  <button class="btn full" id="insok" style="margin-top:12px">Tushunarli</button>`);
+ m.el.querySelector('#insok').onclick=m.close;const g=m.el.querySelector('#insgo');if(g)g.onclick=async()=>{installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;m.close()}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ins]'))installGuide()});
 let AC;function beep(ok){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?880:220;o.type=ok?'sine':'square';g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.26)}catch(e){}}
 
 /* ---------- sessiya ---------- */
@@ -321,7 +340,7 @@ function viewLogin(){app.innerHTML=`<style>.hero{background:var(--navy);color:#f
  <div class="hero">${['∑','π','√x','∫','≈','△','x²','f(x)'].map((c,i)=>`<span class="fl" style="left:${(i*13+4)%92}%;top:${(i*29)%80}%;animation-delay:${-i}s">${c}</span>`).join('')}
  <div class="logo" style="margin:0 auto 12px;width:56px;height:56px;font-size:30px">F</div><h1 class="h1">Farangiz-Math</h1><p style="opacity:.85;margin:6px 0 0">Algebra · Geometriya · Milliy sertifikat</p><p class="s" style="opacity:.6;margin:4px 0 0">Ustoz: Farangiz</p></div>
  <div class="wrap lgc"><div class="card"><p class="h2">Kirish</p>
- <form id="lf"><label for="lg">Login</label><input id="lg" autocomplete="username" placeholder="${DEMO?'masalan: demo':'loginingiz'}"><label for="pw">Parol</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••"><div id="er" class="s" style="color:var(--red);font-weight:700;min-height:22px;margin-top:6px">${S.err?esc(S.err):''}</div><button class="btn xl full">Kirish</button></form></div>
+ <form id="lf"><label for="lg">Login</label><input id="lg" autocomplete="username" placeholder="${DEMO?'masalan: demo':'loginingiz'}"><label for="pw">Parol</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••"><div id="er" class="s" style="color:var(--red);font-weight:700;min-height:22px;margin-top:6px">${S.err?esc(S.err):''}</div><button class="btn xl full">Kirish</button></form></div>${insCard()}
  ${DEMO?`<div class="card"><p class="h2" style="font-size:17px">Namunani sinash</p><p class="s mute" style="margin:0 0 12px">Demo akkauntlar (parol hamma uchun 123456). Natijalar shu brauzerda saqlanadi.</p>
  <div class="row"><button class="btn gold grow" id="dS">O‘quvchi sifatida</button><button class="btn line grow" id="dT">Ustoz sifatida</button></div>
  <button class="btn xs line" id="rst" style="margin-top:12px">Demo ma’lumotni tozalash</button></div>`:''}</div>`;
@@ -354,7 +373,7 @@ function viewHome(){const s=me(),g=grp(),P=ptsOf(prog()),R=S.preview?null:rankOf
  <div class="st"><div><b>${P.total}</b><span>Umumiy ball</span></div><div><b style="color:var(--jade)">${P.week}</b><span>Shu hafta</span></div><div><b style="color:var(--gold)">${R?R.wi+'-o‘rin':'—'}</b><span>Haftalik reyting</span></div></div></div>
  ${tasks.length?`<div class="card tk"><div class="row"><p class="h2 grow" style="margin:0">Keyingi darsgacha</p><span class="tag" style="background:var(--gold);color:#1d1606">2x ball</span></div><p class="s mute" style="margin:2px 0 4px">${esc(tasks[0].due)}</p>
   ${tasks.flatMap(t=>t.items.map((it,j)=>{const x=ALL[it.id],key=t.id+':'+j,done=(prog().tkb||{})[key];return `<div class="tki"><div class="grow"><b>${it.k==='test'?'Yakuniy test':'Mavzu'}: ${esc(x.t)}</b><div class="s mute">${done?'✓ Bajarildi — bonus olindi':'Topshiriq orqali ochsangiz, ball 2 barobar'}</div></div><button class="btn ${done?'line':'gold'} sm" data-tk="${key}" data-id="${it.id}" data-k="${it.k}">${done?'Ochish':'Boshlash'}</button></div>`})).join('')}</div>`:''}
- <div class="tiles">${['alg','geo','ms'].map(k=>{const x=SUBJ[k];return `<button class="tile" data-s="${k}" style="background:${x.col}"><span class="sym">${x.sym}</span><span class="nm">${x.n}</span><span class="sb">${x.levels.map(l=>l.n).join(' · ')}</span>${k!=='ms'?`<div class="bar"><i style="width:${subjPct(k)}%"></i></div>`:''}</button>`}).join('')}</div>
+ ${S.preview?'':insCard()}<div class="tiles">${['alg','geo','ms'].map(k=>{const x=SUBJ[k];return `<button class="tile" data-s="${k}" style="background:${x.col}"><span class="sym">${x.sym}</span><span class="nm">${x.n}</span><span class="sb">${x.levels.map(l=>l.n).join(' · ')}</span>${k!=='ms'?`<div class="bar"><i style="width:${subjPct(k)}%"></i></div>`:''}</button>`}).join('')}</div>
  <button class="btn jade xl full" data-nav="res" style="margin-bottom:14px">Natijalarim</button>
  <div class="two"><button class="btn line" data-nav="form">ƒ Formulalar</button><button class="btn line" data-nav="rank">↑ Reyting</button></div>
  ${R?`<div class="card"><p class="h2" style="font-size:17px">Guruhdagi o‘rningiz</p><p class="s mute" style="margin:0">Haftalik: <b style="color:var(--ink)">${R.wi}-o‘rin</b> (dushanba yangilanadi) · Umumiy: <b style="color:var(--ink)">${R.ti}-o‘rin</b> (mavsum bo‘yicha)</p></div>`:''}`);
@@ -450,7 +469,7 @@ function viewRes(){const p=prog()||{},d=p.done||{};const ls=Object.values(ALL).f
  <div class="card"><p class="h2">Sinov testlari</p>${(p.mocks||[]).length?p.mocks.map(m=>`<p style="margin:4px 0">${new Date(m.at).toLocaleDateString('uz')} — <b>${m.pct}%</b></p>`).join(''):'<p class="mute" style="margin:0">Hali sinov testi ishlanmagan.</p>'}</div>`,()=>go('home'))}
 function viewProf(){const s=me();shell('Profil',`<div class="card" style="text-align:center"><div class="logo" style="margin:0 auto 10px;width:64px;height:64px;font-size:28px">${esc((s?s.name:'U')[0])}</div><p class="h2">${esc(s?s.name:'Ustoz ko‘rinishi')}</p><p class="mute s">${s?'Login: '+esc(S.login)+' · '+esc((grp()||{}).n||''):''}</p></div>
  <div class="card"><p class="h2" style="font-size:17px">Ball qanday yig‘iladi</p><p class="s" style="margin:0;line-height:1.8">✓ To‘g‘ri javob: tanlash 2, son 3, ifoda 4 ball<br>✗ Xato: −1 (testda −2)<br>? «Bilmayman»: 0<br>↻ Har bir mashq va test haftasiga bir marta ball beradi<br>📋 Ustoz topshirig‘i orqali — 2 barobar (bir marta)</p></div>
- <button class="btn line full" id="out">Chiqish</button>`);$('#out').onclick=logout}
+ ${insCard()}<button class="btn line full" id="out">Chiqish</button>`);$('#out').onclick=logout}
 
 /* =================== USTOZ PANELI =================== */
 const TMENU=[['stu','O‘quvchilar'],['tasks','Topshiriqlar'],['groups','Guruhlar'],['sched','Jadval va oylik'],['hw','Vazifa'],['mock','Mock test'],['live','Jonli o‘yin'],['wheel','Qur’a tashlash'],['media','Media'],['video','Video darslar'],['new','Yangi o‘quvchi'],['msg','Xabarlar'],['att','E’tibor kerak'],['tg','Telegram'],['ann','E’lonlar'],['prep','Shaxsiy tayyorgarlik'],['set','Sozlamalar']];
@@ -458,7 +477,7 @@ const SOON={sched:'Kalendar, davomat (keldi/kelmadi), oylik hisob (2-sanadan 2-s
 function viewTeacher(){const sec=S.route[1]||'stu';const nm=(TMENU.find(m=>m[0]===sec)||[])[1];
  app.innerHTML=`<style>.drw{position:fixed;inset:0 auto 0 0;width:min(290px,82vw);z-index:30;background:#fff;border-right:1px solid var(--line);padding:12px;overflow:auto;transform:translateX(-102%);transition:transform .25s}.drw.on{transform:none}.drw button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:15.5px}.drw button.on{background:var(--navy);color:#fff}.shade{position:fixed;inset:0;z-index:25;background:#0006}
  table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12.5px;color:var(--mute)}</style>
- <div class="top"><button class="ib" id="mn" aria-label="Menyu">☰</button><div class="t">Farangiz · ${esc(nm)}</div>${DEMO?'':'<button class="ib" id="rf" aria-label="Yangilash">↻</button>'}<button class="chip g" id="pv" style="border:0;cursor:pointer">O‘quvchi ko‘zi bilan</button></div>
+ <div class="top"><button class="ib" id="mn" aria-label="Menyu">☰</button><div class="t">Farangiz · ${esc(nm)}</div>${isStandalone()?'':'<button class="ib" data-ins aria-label="Telefonga o‘rnatish">📲</button>'}${DEMO?'':'<button class="ib" id="rf" aria-label="Yangilash">↻</button>'}<button class="chip g" id="pv" style="border:0;cursor:pointer">O‘quvchi ko‘zi bilan</button></div>
  <nav class="drw" id="drw">${TMENU.map(([k,n])=>`<button data-m="${k}" class="${k===sec?'on':''}">${n}</button>`).join('')}<button id="lo" style="color:var(--red);margin-top:10px">Chiqish</button></nav><div id="sh"></div>
  <div class="wrap" id="tw"></div>`;
  const d=$('#drw');$('#mn').onclick=()=>{const on=d.classList.toggle('on');$('#sh').className=on?'shade':'';};$('#sh').onclick=()=>{d.classList.remove('on');$('#sh').className=''};
