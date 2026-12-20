@@ -1,5 +1,5 @@
 // Farangiz-Math service worker: sahifa avval internetdan olinadi, internet yo'q bo'lsa keshdan ochiladi.
-const C='fm-v2';
+const C='fm-v3';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
